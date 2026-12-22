@@ -1,0 +1,5 @@
+{{define "content"}}
+<div class="page-head"><h1>Retailer rules</h1><div class="actions">{{if can $ "supervisor"}}<a class="button" href="/rules/new">Add rules</a>{{end}}</div></div>
+<form class="filters" method="get" action="/rules">{{input .D.F "q" "Retailer, product group or source" "search"}}<button type="submit">Show</button></form>
+<div class="table-wrap"><table><thead><tr><th>Retailer</th><th>Product group</th><th>Source</th><th class="num">Rules</th><th class="num">Revision</th><th>Review by</th><th class="num">Designs</th></tr></thead><tbody>{{range .D.Rows}}<tr><td><a href="/rules/{{.ID}}">{{.Retailer}}</a>{{if not .Active}} {{badge "muted" "Not in use"}}{{end}}</td><td>{{.Group}}</td><td>{{.Source}}</td><td class="num">{{len .Limits}}</td><td class="num">{{.Revision}}</td><td>{{date .ReviewBy}}{{if .Overdue}} {{badge "bad" "Overdue"}}{{end}}</td><td class="num">{{.Designs}}</td></tr>{{else}}<tr><td colspan="7" class="empty">No rules yet. Enter them from the current document of your retailer.</td></tr>{{end}}</tbody></table></div>{{pager .D.Pager}}
+{{end}}

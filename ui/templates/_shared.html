@@ -1,0 +1,25 @@
+{{define "history"}}
+<section class="card no-print"><h2>History</h2>
+{{if .}}<ul class="history">{{range .}}<li><span class="hint">{{datetime .CreatedAt}}</span> <strong>{{.Actor}}</strong> {{.Action}}{{if .Detail}}: {{.Detail}}{{end}}</li>{{end}}</ul>
+{{else}}<p class="empty">Nothing recorded yet.</p>{{end}}</section>
+{{end}}
+
+{{define "verdict"}}{{if .Fails}}{{badge "bad" (printf "%d broken" .Fails)}}{{else if .Waiting}}{{badge "warn" (printf "%d open" .Waiting)}}{{else}}{{badge "good" "All met"}}{{end}}{{if .Wishes}} <span class="hint">{{.Wishes}} recommendation(s) not met</span>{{end}}{{end}}
+
+{{define "designrows"}}
+<div class="table-wrap"><table><thead><tr><th>Design</th><th>Product</th><th>Rules of</th><th>Style</th><th class="num">Products</th><th class="num">Size mm</th><th class="num">Gross kg</th><th class="num">Board g each</th><th>Rules</th><th>Status</th></tr></thead><tbody>{{range .}}<tr>
+<td><a href="/designs/{{.ID}}">{{.Name}}</a>{{if gt .Version 1}} <span class="hint">version {{.Version}}</span>{{end}}</td><td>{{.Product.Label}}</td><td>{{.Rules.Label}}</td><td>{{.StyleText}}</td><td class="num">{{.R.Units}} <span class="hint">({{.Facings}} × {{.Deep}} × {{.Layers}})</span></td><td class="num">{{printf "%.0f × %.0f × %.0f" .R.Width .R.Depth .R.Height}}</td><td class="num">{{printf "%.1f" .R.Gross}}</td><td class="num">{{printf "%.1f" .R.BoardPerUnit}}</td><td>{{template "verdict" .}}</td><td>{{badge .StatusKind .StatusText}}{{if .Outdated}} {{badge "bad" "Rules changed"}}{{end}}</td></tr>
+{{else}}<tr><td colspan="10" class="empty">No designs.</td></tr>{{end}}</tbody></table></div>
+{{end}}
+
+{{define "findings"}}
+<div class="table-wrap"><table><thead><tr><th>Rule</th><th class="num">Limit</th><th class="num">This pack</th><th>Result</th><th>What helps</th></tr></thead><tbody>{{range .}}<tr class="{{.State}}"><td>{{.Label}}{{if .Wish}} <span class="hint">recommended</span>{{end}}</td><td class="num">{{.Limit}}</td><td class="num">{{.Actual}}</td><td>{{if eq .State "ok"}}{{badge "good" "Met"}}{{else if eq .State "open"}}{{badge "warn" "Open"}}{{else}}{{badge "bad" "Not met"}}{{end}}</td><td>{{.Advice}}</td></tr>{{else}}<tr><td colspan="5" class="empty">This retailer has no rules yet.</td></tr>{{end}}</tbody></table></div>
+{{end}}
+
+{{define "drawings"}}{{$d := .}}
+<div class="drawings">
+<figure><svg viewBox="-2 -2 {{printf "%.1f" (.Plus .R.Width 4)}} {{printf "%.1f" (.Plus .R.ShelfHeight 4)}}" role="img" aria-label="Front view on the shelf"><rect class="wall" x="0" y="{{printf "%.1f" .WallTop}}" width="{{printf "%.1f" .R.Width}}" height="{{printf "%.1f" .Wall}}"/>{{range .Front}}<rect class="unit" x="{{printf "%.1f" .X}}" y="{{printf "%.1f" .Y}}" width="{{printf "%.1f" .W}}" height="{{printf "%.1f" .H}}"/>{{end}}<rect class="lip" x="0" y="{{printf "%.1f" .LipTop}}" width="{{printf "%.1f" .R.Width}}" height="{{printf "%.1f" .Lip}}"/></svg><figcaption>Front on the shelf, {{printf "%.0f × %.0f" .R.Width .R.ShelfHeight}} mm, front edge {{num .Lip}} mm</figcaption></figure>
+<figure><svg viewBox="-2 -2 {{printf "%.1f" (.Plus .R.Width 4)}} {{printf "%.1f" (.Plus .R.Depth 4)}}" role="img" aria-label="View from above"><rect class="board" x="0" y="0" width="{{printf "%.1f" .R.Width}}" height="{{printf "%.1f" .R.Depth}}"/>{{range .Top}}<rect class="unit" x="{{printf "%.1f" .X}}" y="{{printf "%.1f" .Y}}" width="{{printf "%.1f" .W}}" height="{{printf "%.1f" .H}}"/>{{end}}</svg><figcaption>From above, {{printf "%.0f × %.0f" .R.Width .R.Depth}} mm, front at the bottom</figcaption></figure>
+<figure><svg viewBox="-5 -5 {{printf "%.1f" (.Plus .Rules.PalletL 10)}} {{printf "%.1f" (.Plus .Rules.PalletW 10)}}" role="img" aria-label="One layer on the pallet"><rect class="pallet" x="0" y="0" width="{{printf "%.1f" .Rules.PalletL}}" height="{{printf "%.1f" .Rules.PalletW}}"/>{{range .R.Layer}}<rect class="board" x="{{printf "%.1f" .X}}" y="{{printf "%.1f" .Y}}" width="{{printf "%.1f" .W}}" height="{{printf "%.1f" .H}}"/>{{end}}</svg><figcaption>Pallet layer, {{len .R.Layer}} packs, {{pct .R.Fill}} of the area, {{.R.PalletLayers}} layers</figcaption></figure>
+</div>
+{{end}}

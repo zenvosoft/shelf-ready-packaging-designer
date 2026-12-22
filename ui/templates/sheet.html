@@ -1,0 +1,8 @@
+{{define "content"}}{{$d := .D}}
+<div class="page-head"><h1>Specification: {{$d.Name}}, version {{$d.Version}}</h1><div class="actions no-print"><button type="button" data-print>Print</button><a class="button ghost" href="/designs/{{$d.ID}}">Back</a></div></div>
+<p>{{badge $d.StatusKind $d.StatusText}} {{if eq $d.Status "approved"}}by {{$d.DecidedBy}} on {{date $d.DecidedAt}}{{if $d.Exception}}, with an exception: {{$d.Exception}}{{end}}{{else}}Not approved: do not order tools or board with this sheet.{{end}}</p>
+{{template "drawings" $d}}{{template "facts" $d}}
+<section class="card"><dl class="facts"><dt>Print</dt><dd>{{$d.Colours}} colour(s), barcode on {{$d.Barcodes}} side(s)</dd><dt>Opening</dt><dd>{{$d.Steps}} step(s)</dd><dt>Plastic parts</dt><dd>{{if or $d.Plastic (eq $d.Style "film")}}yes{{else}}none{{end}}</dd></dl></section>
+<h2>Rules of {{$d.Rules.Label}}</h2><p class="hint">Source: {{$d.Rules.Source}}</p>{{template "findings" $d.Findings}}
+<p class="hint">This sheet is a basis for the packaging supplier, not a die drawing.</p>
+{{end}}

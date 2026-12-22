@@ -1,0 +1,9 @@
+{{define "content"}}
+<h1>Dashboard</h1>
+{{if .D.Setup}}<section class="card"><h2>Start here</h2><p>1. <a href="/products">Add a product</a> with its measured size. 2. <a href="/boards">Add a board grade</a> from your supplier's data sheet. 3. <a href="/rules">Enter the rules</a> from your retailer's document. 4. <a href="/configure">Compare the arrangements</a>.</p></section>{{end}}
+<div class="stats"><div class="stat"><strong>{{index .D.Counts "approved"}}</strong><span>approved designs for {{.D.Products}} products</span></div><div class="stat{{if .D.Submit}} warn{{end}}"><strong>{{len .D.Submit}}</strong><span>to be approved</span></div><div class="stat{{if .D.Outdated}} bad{{end}}"><strong>{{len .D.Outdated}}</strong><span>approved, but no longer within the rules</span></div><div class="stat"><strong>{{index .D.Counts "draft"}}</strong><span>drafts</span></div><div class="stat"><strong>{{printf "%.0f" .D.BoardKg}}</strong><span>kg of board a year in approved designs</span></div></div>
+{{if .D.Outdated}}<h2>No longer within the rules</h2><p class="hint">The rules, the product or the board changed after the approval. Start a new version, or agree on an exception.</p>{{template "designrows" .D.Outdated}}{{end}}
+<h2>To be approved</h2>{{template "designrows" .D.Submit}}
+{{if .D.Broken}}<h2>Drafts that break a rule</h2>{{template "designrows" .D.Broken}}{{end}}
+{{if .D.Review}}<section class="card"><h2>Ask for the current document</h2><ul>{{range .D.Review}}<li><a href="/rules/{{.ID}}">{{.Label}}</a>: to be reviewed by {{date .ReviewBy}}. Source: {{.Source}}</li>{{end}}</ul></section>{{end}}
+{{end}}

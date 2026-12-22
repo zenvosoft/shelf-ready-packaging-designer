@@ -1,0 +1,5 @@
+{{define "content"}}
+<div class="page-head"><h1>Products</h1><div class="actions">{{if can $ "operator"}}<a class="button" href="/products/new">Add product</a>{{end}}</div></div>
+<form class="filters" method="get" action="/products">{{input .D.F "q" "Article number or name" "search"}}<button type="submit">Show</button></form>
+<div class="table-wrap"><table><thead><tr><th>Article number</th><th>Name</th><th class="num">Width × depth × height mm</th><th class="num">Weight g</th><th class="num">Layers</th><th>Notes</th><th></th></tr></thead><tbody>{{range .D.Rows}}<tr><td><a href="/designs?product={{.ID}}">{{.SKU}}</a>{{if not .Active}} {{badge "muted" "Not in use"}}{{end}}</td><td>{{.Name}}</td><td class="num">{{num .Width}} × {{num .Depth}} × {{num .Height}}</td><td class="num">{{num .Weight}}</td><td class="num">{{.Layers}}</td><td>{{if .Turn}}may be turned{{end}}{{if and .Turn .Bears}}, {{end}}{{if .Bears}}carries the stack{{end}}</td><td>{{if can $ "operator"}}<a href="/products/{{.ID}}/edit">Edit</a>{{end}}</td></tr>{{else}}<tr><td colspan="7" class="empty">No products found.</td></tr>{{end}}</tbody></table></div>{{pager .D.Pager}}
+{{end}}

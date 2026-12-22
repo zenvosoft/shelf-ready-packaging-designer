@@ -1,0 +1,7 @@
+{{define "content"}}
+<section class="card"><h1>{{.D.Title}}</h1><form method="post" action="{{.D.Action}}">{{csrf $}}{{formerror .D.F}}<div class="form-grid">
+{{input .D.F "name" "Name" "text" "required" "maxlength=80"}}{{choose .D.F "product_id" "Product" .D.Opt.product "required"}}{{choose .D.F "rule_set_id" "Rules of" .D.Opt.rules "required"}}{{choose .D.F "board_id" "Board" .D.Opt.board "required"}}{{choose .D.F "style" "Style" .D.Opt.style "required"}}
+{{input .D.F "facings" "Products side by side" "number" "required" "min=1"}}{{input .D.F "deep" "One behind the other" "number" "required" "min=1"}}{{input .D.F "layers" "Layers" "number" "required" "min=1"}}
+{{input .D.F "lip" "Front edge on the shelf, mm from the shelf" "number" "min=0" "step=any"}}{{input .D.F "wall" "Sides and back on the shelf, mm" "number" "min=0" "step=any"}}{{input .D.F "steps" "Steps to open and place it" "number" "min=0"}}{{input .D.F "colours" "Printed colours" "number" "min=0"}}{{input .D.F "barcodes" "Sides with a barcode" "number" "min=0" "max=6"}}{{input .D.F "sales" "Units sold in a shop in a week" "number" "min=0" "step=any"}}{{input .D.F "shops" "Shops" "number" "min=0"}}</div>
+{{checkbox .D.F "turned" "Turned: the depth of the product faces the shopper"}}{{checkbox .D.F "plastic" "With a window, tape or handle of plastic"}}<div class="actions"><button type="submit">Save and check</button><a class="button ghost" href="{{.D.Back}}">Cancel</a></div></form></section>
+{{end}}

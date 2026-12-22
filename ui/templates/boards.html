@@ -1,0 +1,4 @@
+{{define "content"}}
+<div class="page-head"><h1>Boards</h1><div class="actions">{{if can $ "supervisor"}}<a class="button" href="/boards/new">Add board</a>{{end}}</div></div>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Name</th><th class="num">Thickness mm</th><th class="num">g/m²</th><th class="num">Edge crush kN/m</th><th class="num">Recycled</th><th class="num">Cost per m²</th><th></th></tr></thead><tbody>{{range .D.Rows}}<tr><td>{{.Code}}{{if not .Active}} {{badge "muted" "Not in use"}}{{end}}</td><td>{{.Name}}</td><td class="num">{{num .Thickness}}</td><td class="num">{{num .Grammage}}</td><td class="num">{{num .ECT}}</td><td class="num">{{pct .Recycled}}</td><td class="num">{{printf "%.3f" .Cost}}</td><td>{{if can $ "supervisor"}}<a href="/boards/{{.ID}}/edit">Edit</a>{{end}}</td></tr>{{else}}<tr><td colspan="8" class="empty">No boards yet.</td></tr>{{end}}</tbody></table></div>{{pager .D.Pager}}
+{{end}}

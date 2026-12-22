@@ -1,0 +1,8 @@
+{{define "content"}}{{$r := .D}}
+<div class="page-head"><h1>{{$r.Label}}{{if not $r.Active}} {{badge "muted" "Not in use"}}{{end}}{{if $r.Overdue}} {{badge "bad" "Review overdue"}}{{end}}</h1><div class="actions">{{if can $ "supervisor"}}<a class="button" href="/rules/{{$r.ID}}/edit">Edit</a>{{end}}</div></div>
+<section class="card"><dl class="facts"><dt>Source</dt><dd>{{$r.Source}}</dd><dt>Revision here</dt><dd>{{$r.Revision}}, {{datetime $r.UpdatedAt}}</dd><dt>Review by</dt><dd>{{date $r.ReviewBy}}</dd><dt>Pallet</dt><dd>{{num $r.PalletL}} × {{num $r.PalletW}} mm, loaded at most {{num $r.LoadH}} mm high{{if $r.LoadKg}} and {{num $r.LoadKg}} kg{{end}}</dd></dl></section>
+<div class="table-wrap"><table><thead><tr><th>Rule</th><th class="num">Limit</th><th></th></tr></thead><tbody>{{range $r.Lines}}<tr><td>{{.Label}}</td><td class="num">{{num .Limit}} {{.Unit}}</td><td>{{if .Wish}}Recommended{{else}}Required{{end}}</td></tr>{{else}}<tr><td colspan="3" class="empty">No limits.</td></tr>{{end}}</tbody></table></div>
+{{if $r.Questions}}<section class="card"><h2>Questions</h2><ul>{{range $r.Questions}}<li>{{.}}</li>{{end}}</ul></section>{{end}}{{if $r.Trials}}<section class="card"><h2>Trials to be passed</h2><ul>{{range $r.Trials}}<li>{{index $r.TrialNames .}}</li>{{end}}</ul></section>{{end}}
+<h2>Designs</h2>{{template "designrows" $r.RuleView.Designs}}
+{{template "history" $r.History}}
+{{end}}
